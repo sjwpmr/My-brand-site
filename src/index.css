@@ -1,0 +1,58 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: #c0c0c0;
+}
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:root {
+  --inner: 1440px;
+  --header-inner: 1600px;
+  --point: #1e6bff;
+  --gray-bg: #f3f3f3;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  color: #111;
+  line-height: 1.5;
+  width: 100%;
+}
+
+/* 2) 공통 */
+.inner {
+  width: 100%;
+  max-width: var(--inner);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 120px 0;
+}
+
+.section.gray {
+  background: var(--gray-bg);
+}
+
+
