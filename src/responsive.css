@@ -1,0 +1,136 @@
+/* 반응형 통합 규격 : main.jsx에서 마지막에 import
+   #root는 컴포넌트 CSS보다 우선 적용하기 위한 것 */
+
+/* 1. 규격 : 화면 폭에 따라 최소~최대 사이에서 자동 조절 */
+:root {
+  --fs-hero: clamp(36px, 4.5vw, 64px);
+  --fs-section: clamp(30px, 1.45rem + 1.9vw, 48px);  /* 섹션 제목 */
+  --fs-sub: clamp(21px, 1.1rem + 0.9vw, 30px);       /* 카드·콘텐츠 제목 */
+  --fs-body: clamp(15px, 0.85rem + 0.4vw, 18px);     /* 본문 */
+  --fs-label: clamp(12px, 0.7rem + 0.2vw, 14px);     /* 영문 라벨 */
+  --fs-button: clamp(14px, 0.8rem + 0.2vw, 16px);    /* 버튼·링크 */
+  --btn-h: clamp(46px, 2.5rem + 1.2vw, 56px);
+  --btn-w: clamp(160px, 9rem + 4vw, 196px);
+  --round: clamp(40px, 2.2rem + 0.9vw, 48px);        /* 원형 버튼 */
+}
+
+/* 2. 글자 */
+#root h1, #root h2, #root h3, #root p { word-break: keep-all; }
+#root .hero h1 { font-size: var(--fs-hero); }
+#root .section-title h2,
+#root .recruit h2 { font-size: var(--fs-section); line-height: 1.3; }
+#root .business .cards h3,
+#root .projects .desc h3 { font-size: var(--fs-sub); }
+#root .hero .text p:last-of-type,
+#root .about .desc p,
+#root .business .cards .desc,
+#root .projects .desc-wrap p,
+#root .recruit p { font-size: var(--fs-body); line-height: 1.7; }
+#root .section-title .eyebrow,
+#root .hero .eyebrow { font-size: var(--fs-label); }
+#root .about .stats strong { font-size: clamp(36px, 4vw, 56px); }
+#root .about .stats .unit { font-size: var(--fs-body); }
+
+/* 3. 버튼 */
+#root .btn:not(.sm) {
+  width: var(--btn-w);
+  height: var(--btn-h);
+  padding: 0;
+  font-size: var(--fs-button);
+}
+#root .btn.sm { font-size: var(--fs-button); }
+#root .hero .buttons button,
+#root .news .arrows button,
+#root .sustain .slider .nav,
+#root .top-btn {
+  width: var(--round);
+  height: var(--round);
+}
+
+/* 4. 말 로고 */
+#root .horse-mark { color: inherit; }
+
+/* 5. 모바일 */
+@media (max-width: 767px) {
+  /* 제목과 링크 겹침 */
+  #root .section-title .btn.sm { position: static; transform: none; }
+  #root .section-title:has(.btn.sm) h2 { margin-bottom: 16px; }
+
+  /* hero : 사진 위, 글 아래 */
+  #root .hero { height: 710px; }
+  #root .hero .bg { bottom: auto; height: 400px; }
+  #root .hero .bg.active { opacity: .85; }
+  #root .hero .bg:nth-child(1) { background-position: 42% center; }
+  #root .hero .bg:nth-child(2) { background-position: 72% center; }
+  #root .hero .bg:nth-child(3) { background-position: 10% center; }
+  #root .hero .inner { justify-content: flex-end; padding-bottom: 100px; }
+  #root .hero h1 { margin: 12px 0 16px; }
+
+  /* 액세서리 : 약 2개씩 */
+  #root .news .cards li { flex-basis: 44%; }
+
+  /* 장인정신 조작 버튼 간격 */
+  #root .sustain .nav-wrap { gap: 12px; align-items: center; }
+  #root .sustain .pagination { gap: 12px; }
+  #root .sustain .slider { height: 310px; }
+
+  /* 상담 버튼 */
+  #root .recruit .buttons { flex-direction: column; align-items: center; gap: 12px; margin-top: 32px; }
+  #root .recruit .btn:not(.sm) { width: 220px; }
+
+  /* 푸터 */
+  #root .footer .fnb { flex-wrap: wrap; gap: 16px 24px; margin-top: 40px; }
+  #root .footer .fnb li { white-space: nowrap; }
+  #root .footer .top { flex-direction: column; align-items: flex-start; gap: 24px; }
+  #root .footer .family { width: 100%; }
+  #root .footer .bottom { flex-direction: column; gap: 20px; }
+}
+
+/* 6. 소재 카드 */
+#root .business .cards li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%, rgba(0,0,0,.7));
+  pointer-events: none;
+}
+#root .business .cards .text { z-index: 1; }
+@media (max-width: 1024px) {
+  #root .business .cards li::after { background: rgba(0,0,0,.55); }
+  #root .business .cards li.active::after { background: linear-gradient(rgba(0,0,0,.05) 35%, rgba(0,0,0,.8)); }
+  #root .business .cards li .icon::after { content: "+"; }
+  #root .business .cards li.active .icon::after { content: "-"; }
+}
+
+/* 7. 터치 기기에서는 디자이너 이름을 항상 표시 */
+@media (hover: none) {
+  #root .projects .photo p { opacity: 1; transform: none; }
+}
+
+/* 8. 영문 */
+html:lang(en) #root .business .cards .text p:first-child { display: none; }
+@media (max-width: 767px) {
+  html:lang(en) #root .hero h1 { font-size: 28px; }
+}
+
+/* 9. 아주 좁은 화면 */
+@media (max-width: 360px) {
+  #root .header .menu-btn { margin-left: 16px; }
+  #root .hero { height: 750px; }
+  #root .hero h1,
+  html:lang(en) #root .hero h1 { font-size: 26px; }
+}
+
+/* 10. 모바일 hero : 사진과 글을 자연스럽게 연결 */
+@media (max-width: 767px) {
+  #root .hero { height: 700px; }
+  #root .hero .bg {
+    height: 520px;
+    -webkit-mask-image: linear-gradient(#000 55%, transparent);
+    mask-image: linear-gradient(#000 55%, transparent);
+  }
+  #root .hero .text { text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+}
+@media (max-width: 360px) {
+  #root .hero { height: 750px; }
+}

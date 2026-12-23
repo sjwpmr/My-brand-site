@@ -1,0 +1,171 @@
+{
+  "common": {
+    "prev": "Previous Slide",
+    "next": "Next Slide",
+    "pause": "Pause",
+    "play": "Play"
+  },
+  "header": {
+    "menus": [
+      "About Us",
+      "Natural Materials",
+      "Designers",
+      "Craftsmanship",
+      "Accessories",
+      "Contact"
+    ]
+  },
+  "hero": {
+    "slides": [
+      {
+        "eyebrow": "SINCE 1852",
+        "title": [
+          "At the End of the Day,",
+          "Find Your Deepest Rest"
+        ],
+        "desc": "Handcrafted with care, stitch by stitch. A timeless promise of better sleep."
+      },
+      {
+        "eyebrow": "NATURAL MATERIALS",
+        "title": [
+          "Nature's Finest",
+          "Ultimate Comfort"
+        ],
+        "desc": "Cotton, wool, flax and horsehair. Discover the finest materials nature has to offer."
+      },
+      {
+        "eyebrow": "HANDCRAFTED EXCELLENCE",
+        "title": [
+          "Crafted by Hand,",
+          "Made to Last"
+        ],
+        "desc": "A timeless commitment to exceptional sleep, created with patience and dedication."
+      }
+    ]
+  },
+  "about": {
+    "title": "A Legacy of Belief\nand Craftsmanship Since 1852",
+    "button": "Explore Our History →",
+    "desc": [
+      "Beginning with the craftsmanship of fine equestrian equipment in 1852, Hästens has continued to explore natural materials and handcrafted beds, creating a legacy dedicated to the art of perfect sleep.",
+      "Even as times change, our principles remain the same. We are committed to delivering the finest rest through uncompromising craftsmanship."
+    ],
+    "stats": [
+      {
+        "num": 1852,
+        "unit": "​",
+        "label": "Founded"
+      },
+      {
+        "num": 5,
+        "unit": "th",
+        "label": "Generations of Craftsmanship"
+      },
+      {
+        "num": 600,
+        "unit": "Hours",
+        "label": "Handcrafted Production"
+      },
+      {
+        "num": 50,
+        "unit": "Countries",
+        "label": "Global Presence"
+      }
+    ]
+  },
+  "business": {
+    "title": "Natural Materials",
+    "link": "Explore Our Materials →",
+    "items": [
+      {
+        "name": "HORSEHAIR",
+        "desc": "Naturally resilient horsehair that provides exceptional breathability and comfort."
+      },
+      {
+        "name": "COTTON",
+        "desc": "Soft, natural cotton that allows your body to breathe with ease."
+      },
+      {
+        "name": "WOOL",
+        "desc": "Warm, natural wool that helps regulate body temperature and moisture."
+      },
+      {
+        "name": "FLAX",
+        "desc": "Lightweight and breathable flax fibers with a naturally cool, comfortable feel."
+      },
+      {
+        "name": "PINE TREE",
+        "desc": "The natural strength and warmth of pine, inspired by the beauty of nature."
+      }
+    ]
+  },
+  "sustain": {
+    "title": "Craftsmanship",
+    "items": [
+      "Natural Materials",
+      "Craftsmanship",
+      "Heritage",
+      "Handcrafted Excellence",
+      "Sustainability",
+      "Perfect Sleep"
+    ],
+    "goTo": "Go to slide {{num}}"
+  },
+  "projects": {
+    "title": "Designer Collections",
+    "link": "Discover Our Designers →",
+    "button": "Discover More →",
+    "items": [
+      {
+        "name": "Being Collection",
+        "meta": "Designer · Ilse Crawford",
+        "title": "Design That Promotes Wellbeing",
+        "desc": "A collection shaped by Ilse Crawford's philosophy of wellbeing. Stonewashed natural materials create an exceptional sense of comfort and rest."
+      },
+      {
+        "name": "Ferris Rafauli",
+        "meta": "Designer · Ferris Rafauli",
+        "title": "A Work of Art, Crafted with Passion",
+        "desc": "In collaboration with world-renowned interior designer Ferris Rafauli, Hästens has created beds that embody an extraordinary level of design and craftsmanship."
+      }
+    ]
+  },
+  "recruit": {
+    "title": "Experience the Difference for Yourself",
+    "desc": "Visit your nearest showroom and discover the bed that perfectly suits your needs through a personal consultation.",
+    "careers": "Find a Showroom →",
+    "contact": "Book a Consultation →"
+  },
+  "news": {
+    "title": "Accessories",
+    "link": "Explore Our Accessories →",
+    "types": {
+      "personal": "Personal Accessories",
+      "headboard": "Headboards",
+      "wooden": "Wooden Legs",
+      "kids": "Children's",
+      "bedding": "Bedding"
+    }
+  },
+  "footer": {
+    "menus": [
+      "About Us",
+      "Natural Materials",
+      "Our History",
+      "Craftsmanship",
+      "Designers",
+      "Accessories",
+      "Contact"
+    ],
+    "familySites": [
+      "Hästens",
+      "Natural Materials",
+      "Designer Collection",
+      "Accessories"
+    ],
+    "address": "12F, 00 Sejong-daero, Jung-gu, Seoul, Korea · CEO Hong Gildong · Business Registration No. 000-00-00000",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "copy": "© 2026 HÄSTENS. All rights reserved. (Fictional brand for educational purposes)"
+  }
+}

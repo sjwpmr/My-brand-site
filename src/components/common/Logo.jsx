@@ -1,0 +1,25 @@
+
+import React from 'react'
+import './Logo.css'
+
+const Logo = () => {
+  return (
+    <a href="#" className="logo">
+      <svg
+        className="horse-mark"
+        viewBox="0 0 152 127"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path
+          fill="currentColor"
+          d="M106 16 L102 20 L100 18 L100 15 L98 17 L97 20 L98 22 L89 27 L83 28 L86 29 L87 31 L84 33 L78 33 L76 35 L79 35 L85 38 L84 40 L75 40 L74 41 L78 45 L83 47 L81 49 L77 49 L77 50 L83 52 L80 55 L72 55 L67 53 L62 53 L59 55 L54 52 L45 50 L33 51 L32 52 L24 52 L19 50 L23 54 L22 55 L16 55 L12 52 L12 56 L17 60 L26 60 L27 61 L26 63 L31 61 L36 56 L38 57 L36 60 L40 59 L46 55 L55 55 L56 56 L56 58 L52 64 L51 79 L44 87 L44 94 L45 95 L44 100 L39 106 L37 106 L37 112 L42 109 L44 106 L49 92 L64 77 L70 77 L71 78 L69 86 L67 88 L67 91 L76 94 L84 102 L84 105 L90 105 L90 104 L75 89 L76 85 L81 80 L91 82 L100 88 L96 89 L95 91 L93 90 L88 92 L89 93 L94 94 L102 91 L106 91 L117 100 L118 105 L121 108 L121 110 L124 111 L127 110 L112 90 L121 87 L121 85 L106 69 L106 61 L104 56 L104 47 L102 39 L103 38 L107 40 L110 44 L112 44 L114 42 L114 39 L110 28 L106 22 Z"
+        />
+      </svg>
+
+      <span>hastens</span>
+    </a>
+  )
+}
+
+export default Logo
