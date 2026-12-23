@@ -1,0 +1,318 @@
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    color: #fff;
+    animation: headerDown .8s ease-in-out;
+    transition: background-color 0.6s ease-in-out, color 0.6s ease-in-out, border-color 0.6s ease-in-out;
+}
+
+@keyframes headerDown {
+    from {
+        transform: translateY(-100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+
+}
+
+.header .inner {
+    display: flex;
+    max-width: var(--header-inner);
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+    height: 110px;
+    transition: height .6s ease-in-out, padding .6s ease-in-out;
+}
+
+.header .inner:after {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background-color: #ffffff28;
+    transition: opacity .6s ease-in-out;
+}
+
+.gnb {
+    display: flex;
+    gap: 38px
+}
+
+.gnb li a {
+    position: relative;
+    display: block;
+    padding: 0 5px;
+}
+
+.gnb li a::before {
+    display: block;
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    width: 0%;
+    background-color: #fff;
+    height: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: width .3s;
+
+}
+
+.gnb li.active a::before,
+
+.gnb li a:hover::before {
+    width: 100%;
+}
+
+.header .logo {
+    transform-origin: left center;
+    transition: color .6s ease-in-out, transform .6s ease-in-out;
+}
+
+.header .lang {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header .lang span {
+    font-size: 10px;
+    opacity: .6;
+}
+
+.header .lang button {
+    border: none;
+    background: none;
+    color: inherit;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+}
+
+.header .lang button:hover {
+    opacity: 0.8;
+}
+
+.header .lang button.active {
+    opacity: 1;
+    font-weight: 700;
+}
+
+.header.scrolled {
+    background-color: #ffffffd2;
+    border-bottom-color: #dcdcdc;
+    color: #1a1a1a;
+    backdrop-filter: blur(5px);
+    
+}
+.header.scrolled  .inner:after{
+    background-color: transparent;
+}
+
+.header.scrolled .gnb li a::before,
+.header.scrolled .gnb li:hover a::before,
+.header.scrolled .gnb li.active a::before {
+
+    background-color: var(--point);
+}
+
+.header.scrolled .logo {
+    color: #1a1a1a;
+    transform: scale(.85);
+}
+
+.header.scrolled .logo .mark span:first-child {
+    background-color: #1a1a1a;
+}
+
+.header.scrolled .inner {
+    height: 70px;
+    padding: 0 40px;
+}
+
+.m-menu,
+.menu-btn {
+    display: none;
+}
+
+@media (max-width:1600px) {
+
+    .header.scrolled .inner,
+    .header .inner {
+        padding: 0 20px
+    }
+}
+
+@media (max-width:1024px) {
+    .header .inner {
+        height: 76px;
+    }
+
+    .header.scrolled .inner {
+        height: 66px;
+
+    }
+
+    nav {
+        display: none;
+    }
+
+    .menu-btn {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        width: 28px;
+        height: 28px;
+        margin-left: 40px;
+        border: none;
+        background-color: transparent;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    .menu-btn span {
+        display: block;
+        width: 28px;
+        background-color: currentColor;
+        height: 2px;
+        transition: transform 0.4s ease, width 0.4s ease;
+    }
+
+    .menu-btn span:last-child {
+        width: 18px;
+        margin-left: auto;
+    }
+
+    .menu-btn:hover span:last-child {
+        width: 28px;
+    }
+
+
+    .header .lang {
+        margin-left: auto;
+    }
+
+    .m-menu {
+        position: fixed;
+        background-color: #000;
+        color: #fff;
+        z-index: 9;
+        display: flex;
+        flex-direction: column;
+        padding: 106px 20px 40px;
+        inset: 0;
+        overflow: hidden;
+        /* overflow-y: auto; */
+        opacity: 0;
+        visibility: hidden;
+        scrollbar-width: none;
+        overscroll-behavior: contain;
+        transition: opacity 0.4s, visibility .4s;
+    }
+
+    .m-menu .lang {
+        display: none;
+    }
+
+    /* m-menu open */
+    .menu-open {
+        overflow: hidden;
+    }
+
+    .m-menu.open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .menu-btn.open span:first-child {
+        transform: translateY(5px) rotate(45deg);
+
+    }
+
+    .menu-btn.open span:last-child {
+        transform: translateY(-5px) rotate(-45deg);
+        width: 28px;
+    }
+
+    .m-gnb li {
+        border-bottom: 1px solid #ffffff26;
+        transform: translateY(20px);
+        opacity: 0;
+        transition: opacity 0.4s, transform 0.4s;
+    }
+
+    .m-gnb li a {
+        display: flex;
+        justify-content: space-between;
+        padding: 18px 0;
+        font-size: 26px;
+        font-weight: 700;
+        transition: color 0.3s;
+    }
+
+    .m-gnb li:hover a {
+        color: var(--point);
+    }
+
+    .m-menu.open .m-gnb li {
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: calc(var(--i) * 0.06s + 0.15s);
+    }
+
+    /* scroll */
+    .menu-open .header.scrolled {
+        background-color: transparent;
+        border-bottom-color: transparent;
+        color: #fff;
+        backdrop-filter: none;
+    }
+
+    .menu-open .header.scrolled .logo {
+        color: #ffffff;
+        transform: scale(1);
+    }
+
+    .menu-open .header.scrolled .logo .mark span:first-child {
+        background-color: #fff;
+    }
+
+    .menu-open .top-btn {
+        z-index: 8;
+    }
+
+    .m-bottom {
+        margin-top: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .m-bottom small {
+        font-size: 12px;
+        color: #777;
+    }
+}
+
+@media (max-width:767px) {
+    .header.scrolled .inner {
+        height: 60px;
+    }
+}
+
+/* HASTENS: 모바일 메뉴가 열리면 말 로고를 흰색으로 */
+.menu-open .header .horse-mark {
+    color: #fff;
+}
+.menu-open .header .horse-mark { color: #fff; }
