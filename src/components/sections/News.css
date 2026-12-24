@@ -2,20 +2,29 @@
     overflow: hidden;
 }
 
-.news .btn{
+.news .btn {
     position: absolute;
     right: 0;
     top: 50%;
     transform: translateY(-50%);
 }
+
 .news .viewport {
     overflow: hidden;
     margin-right: calc((100% - 100vw) / 2);
 }
+
 .news .cards {
     display: flex;
     gap: 18px;
     width: calc(min(100vw, var(--inner)) - 40px);
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.news .cards.dragging {
+    cursor: grabbing;
 }
 
 .news .cards li {
@@ -24,6 +33,7 @@
     aspect-ratio: 240 / 268;
     overflow: hidden;
     background: #d0d0d0;
+    transition: transform 0.5s;
 }
 
 .news .cards li img {
@@ -32,19 +42,20 @@
     object-fit: contain;
     mix-blend-mode: multiply;
 }
-.news .cards  li .overlay {
+
+.news .cards li .overlay {
     position: absolute;
     inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     background-color: #0000009a;
-    color:#fff;
+    color: #fff;
     opacity: 0;
-    transform: opacity .3s;
     transition: all .3s;
 }
-.news .cards  li:hover .overlay {
+
+.news .cards li:hover .overlay {
     opacity: 1;
 }
 
@@ -57,11 +68,30 @@
 }
 
 .news .arrows button {
-    
     width: 48px;
     height: 48px;
     border-radius: 50%;
     border: 1px solid #111;
     background: #fff;
     font-size: 18px;
+}
+
+/* 모바일 */
+@media (max-width: 767px) {
+    .news .cards li {
+        flex-basis: 42%;
+    }
+
+    .news .cards li .overlay {
+        opacity: 1;
+        align-items: flex-end;
+        padding: 12px;
+        background: linear-gradient(to top, #000000b3, transparent 50%);
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .news .arrows {
+        display: none;
+    }
 }
