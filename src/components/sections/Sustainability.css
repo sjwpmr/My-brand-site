@@ -250,5 +250,10 @@
         .sustain .slider .nav.next{
             order: 3;
         }
+        .sustain .slider li {
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+}
 
     }
